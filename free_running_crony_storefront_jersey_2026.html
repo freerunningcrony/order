@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FREE RUNNING CRONY — 2026 Jersey Collection</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            efs: {
+              black: '#FFFFFF',
+              surface: '#F4F4F5',
+              border: '#E4E4E7',
+              accent: '#111111', // High-contrast streetwear black accent on white
+              muted: '#52525B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle grid background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F4F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #111111;
+    }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle grid background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4FF00;
+    }
+
+    /* Jersey hover float */
+    .jersey-card:hover .jersey-svg {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .jersey-svg {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Marquee animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 22s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-efs-black text-neutral-900 font-sans antialiased selection:bg-neutral-900 selection:text-white overflow-x-hidden">
+
+  <!-- Sticky Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-efs-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#utama" class="flex items-center gap-3 group">
+          <img src="https://raw.githubusercontent.com/freerunningcrony/my/main/Logo%20terbaru%20(5).png"
+               alt="Free Running Crony Logo"
+               onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/FFFFFF?text=FRC';"
+               class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-lg transition-transform group-hover:scale-105" />
+          <span class="font-display font-bold text-xl sm:text-2xl tracking-wider text-neutral-900 leading-none">FREE RUNNING CRONY</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-neutral-600">
+          <a href="#utama" class="hover:text-neutral-900 transition-colors">HOME</a>
+          <a href="#koleksi" class="hover:text-neutral-900 transition-colors">COLLECTION</a>
+          <a href="#saiz" class="hover:text-neutral-900 transition-colors">SIZE GUIDE</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openCart()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-efs-surface border border-efs-border hover:border-neutral-900 transition-colors text-sm font-medium text-neutral-900" aria-label="Open Cart">
+            <i class="fa-solid fa-bag-shopping text-neutral-900"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-neutral-900 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-efs-surface border border-efs-border flex items-center justify-center hover:border-neutral-900 transition-colors text-neutral-900" aria-label="Menu">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-efs-border px-4 py-4 space-y-2">
+      <a href="#utama" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg hover:bg-efs-surface text-sm font-medium tracking-wide text-neutral-800">HOME</a>
+      <a href="#koleksi" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg hover:bg-efs-surface text-sm font-medium tracking-wide text-neutral-800">COLLECTION</a>
+      <a href="#saiz" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg hover:bg-efs-surface text-sm font-medium tracking-wide text-neutral-800">SIZE GUIDE</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="utama" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Custom Background Image (Full Clarity, No White Overlay) -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+         style="background-image: url('https://raw.githubusercontent.com/freerunningcrony/my/main/Untitled%20Design%20(36).png');"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+          <p class="text-white/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            A comfortable running jersey built for daily training and casual wear. Crafted from lightweight, cool, and quick-drying <span class="text-white font-semibold">Ultron 115gsm</span> fabric.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#koleksi" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-neutral-900 text-white font-display font-bold tracking-wider text-base hover:bg-neutral-700 transition-all shadow-lg shadow-neutral-900/15 text-center">
+              SHOP NOW
+            </a>
+          </div>
+
+          <!-- Stats strip -->
+          <div class="grid grid-cols-2 gap-4 pt-4 max-w-md mx-auto lg:mx-0">
+            <div class="bg-white/90 backdrop-blur-md border border-efs-border rounded-2xl p-4 shadow-lg text-left">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-neutral-900">115<span class="text-neutral-500 text-base">GSM</span></div>
+              <div class="text-xs text-efs-muted font-medium">Ultron Fabric</div>
+            </div>
+            <div class="bg-white/90 backdrop-blur-md border border-efs-border rounded-2xl p-4 shadow-lg text-left">
+              <div class="font-display text-lg sm:text-xl font-bold text-neutral-900 leading-tight">Nationwide</div>
+              <div class="text-xs text-efs-muted font-medium">Delivery (Malaysia)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Artwork -->
+        <div class="lg:col-span-7 flex items-center justify-center relative w-full">
+          <div class="relative w-full rounded-3xl bg-gradient-to-br from-neutral-100 via-efs-surface to-neutral-200 border border-efs-border p-2.5 sm:p-4 shadow-xl overflow-hidden">
+            <!-- Background Typo -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.04] text-neutral-900">
+              <span class="font-display font-bold text-[140px] sm:text-[180px] leading-none -rotate-12">FRC</span>
+            </div>
+
+            <!-- Hero 4 Jerseys Row -->
+            <div id="hero-jersey-container" class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 items-center py-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Spec Card (Placed below jerseys so it never overlaps) -->
+            <div class="relative z-20 mt-2.5 w-full sm:w-fit bg-white/95 backdrop-blur-md border border-efs-border rounded-xl px-3 py-2 flex items-center gap-2.5 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center shrink-0 text-xs">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-xs sm:text-sm tracking-wide text-neutral-900 leading-tight">JUST RUN</div>
+                <div class="text-[11px] text-neutral-600 font-medium flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5">
+                  <span>SS <span class="text-neutral-400 font-bold line-through">MYR49</span></span>
+                  <span>•</span>
+                  <span>LS <span class="text-neutral-400 font-bold line-through">MYR59</span></span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-red-600 text-white font-display font-bold text-xs sm:text-sm tracking-wider shadow-sm">
+                    PROMO SS/LS MYR39
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Running Marquee Banner -->
+  <div class="bg-neutral-900 text-white py-3 overflow-hidden border-y border-neutral-900">
+    <div class="animate-marquee whitespace-nowrap font-display font-bold tracking-widest text-sm uppercase flex items-center">
+      <span class="mx-6">★ FREE RUNNING CRONY</span>
+      <span class="mx-6">★ FREE SHIPPING (5PCS & ABOVE)</span>
+      <span class="mx-6">★ LIMITED EDITION DESIGNS</span>
+      <span class="mx-6">★ ULTRON 115GSM</span>
+      <span class="mx-6">★ FREE RUNNING CRONY</span>
+      <span class="mx-6">★ FREE SHIPPING (5PCS & ABOVE)</span>
+      <span class="mx-6">★ LIMITED EDITION DESIGNS</span>
+      <span class="mx-6">★ ULTRON 115GSM</span>
+    </div>
+  </div>
+
+  <!-- Catalog & Filter Section -->
+  <section id="koleksi" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-efs-accent text-xs font-bold tracking-[0.2em] uppercase">Official Catalog</span>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-tight uppercase mt-1">2026 JERSEY COLLECTION</h2>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="filter-container" class="flex flex-wrap gap-2">
+        <!-- Buttons injected by JS -->
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- Size Guide Section -->
+  <section id="saiz" class="py-20 sm:py-28 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-efs-accent text-xs font-bold tracking-[0.2em] uppercase">Measurement Guide</span>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase mt-1 text-neutral-900">SIZE CHART (INCHES)</h2>
+      <p class="text-neutral-600 text-sm mt-2">Relaxed / Streetwear Fit. Take your true size for a loose look, or size down for a trimmer fit.</p>
+    </div>
+
+    <div class="bg-white border border-efs-border rounded-2xl overflow-hidden shadow-sm p-4 sm:p-6 flex items-center justify-center">
+      <img src="https://raw.githubusercontent.com/freerunningcrony/my/main/39.png"
+           alt="Free Running Crony Size Chart"
+           onerror="this.onerror=null; this.src='https://placehold.co/900x600/F4F4F5/111111?text=Size+Chart';"
+           class="w-full h-auto max-w-3xl rounded-xl object-contain" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-efs-surface border-t border-efs-border pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-efs-border">
+        <!-- Brand Info -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="https://raw.githubusercontent.com/freerunningcrony/my/main/Logo%20terbaru%20(5).png"
+                 alt="Free Running Crony Logo"
+                 onerror="this.onerror=null; this.src='https://placehold.co/96x96/111111/FFFFFF?text=FRC';"
+                 class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-lg" />
+            <span class="font-display font-bold text-2xl tracking-wider text-neutral-900">FREE RUNNING CRONY</span>
+          </div>
+          <p class="text-sm text-neutral-600 max-w-sm leading-relaxed">
+            An independent streetwear & athleisure jersey brand from Malaysia to the world. Designed for those who dare to stand out.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-efs-border flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:border-neutral-900 transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-efs-border flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:border-neutral-900 transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-efs-border flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:border-neutral-900 transition-colors" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm tracking-widest uppercase text-neutral-900">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-neutral-600">
+            <li><a href="#utama" class="hover:text-neutral-900 transition-colors">Home</a></li>
+            <li><a href="#koleksi" class="hover:text-neutral-900 transition-colors">2026 Collection</a></li>
+            <li><a href="#saiz" class="hover:text-neutral-900 transition-colors">Size Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-display font-bold text-sm tracking-widest uppercase text-neutral-900">Join Drop Alerts</h4>
+          <p class="text-sm text-neutral-600">Get early access to limited releases &amp; get more offers.</p>
+          <a href="https://t.me/frc_member" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-[#229ED9] text-white font-display font-bold text-sm tracking-wider uppercase hover:bg-[#1b86b8] transition-colors shadow-lg shadow-[#229ED9]/20 mt-1">
+            <i class="fa-brands fa-telegram text-lg"></i>
+            Join Telegram Channel
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© 2026 Free Running Crony. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick View Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl bg-white border border-efs-border rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-efs-border text-neutral-900 flex items-center justify-center hover:border-neutral-900 transition-colors" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white border-l border-efs-border transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-efs-border">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-neutral-900"></i>
+        <h3 class="font-display font-bold text-xl tracking-wide uppercase text-neutral-900">Your Cart</h3>
+        <span id="drawer-count" class="text-xs px-2 py-0.5 rounded-full bg-efs-surface text-neutral-700 font-semibold">0 items</span>
+      </div>
+      <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-efs-surface border border-efs-border flex items-center justify-center hover:border-neutral-900 transition-colors text-neutral-900" aria-label="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 border-t border-efs-border bg-efs-surface/60 space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-neutral-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="text-neutral-900 font-medium">RM0.00</span>
+        </div>
+        <div class="flex justify-between text-neutral-600">
+          <span>Shipping</span>
+          <span class="text-neutral-500 text-xs">Calculated at checkout</span>
+        </div>
+        <div class="flex justify-between text-base font-bold pt-2 border-t border-efs-border">
+          <span class="font-display uppercase tracking-wide text-neutral-900">Total</span>
+          <span id="cart-total" class="text-neutral-900 font-display text-xl">RM0.00</span>
+        </div>
+      </div>
+
+      <button onclick="handleCheckout()" id="checkout-btn" class="w-full py-3.5 rounded-xl bg-neutral-900 text-white font-display font-bold tracking-wider uppercase hover:bg-neutral-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-neutral-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toast-message" class="text-sm font-medium">Success!</span>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl bg-white border border-efs-border rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-efs-border text-neutral-900 flex items-center justify-center hover:border-neutral-900 transition-colors" aria-label="Close Checkout">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <form id="checkout-form" onsubmit="submitCheckout(event)" novalidate class="p-6 sm:p-8 space-y-6">
+        <!-- Breadcrumb -->
+        <div class="text-xs text-neutral-500 flex items-center gap-1.5">
+          <button type="button" onclick="backToCartFromCheckout()" class="text-blue-600 hover:underline font-medium">Cart</button>
+          <span>/</span>
+          <span class="text-neutral-900 font-medium">Checkout</span>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-neutral-900">Contact information</h3>
+            <span class="text-xs text-neutral-500">Already have an account? <button type="button" onclick="showToast('Login feature coming soon.')" class="text-blue-600 hover:underline font-medium">Log in</button></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <input type="text" id="co-contact-first" placeholder="First name" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <input type="text" id="co-contact-last" placeholder="Last name" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div>
+            <input type="email" id="co-contact-email" placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <div>
+            <input type="tel" id="co-contact-phone" placeholder="Phone" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-neutral-700 cursor-pointer select-none pt-1">
+            <input type="checkbox" checked class="w-4 h-4 rounded accent-blue-600" />
+            <span>Keep me up to date on news &amp; offers</span>
+          </label>
+        </div>
+
+        <!-- Delivery Method (Shipping / Pickup) -->
+        <div class="border border-efs-border rounded-xl overflow-hidden divide-y divide-efs-border">
+          <label class="flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-blue-50/40 hover:bg-blue-50/70 transition-colors" id="label-shipping">
+            <input type="radio" name="deliveryMethod" value="shipping" checked onchange="toggleDeliveryMethod('shipping')" class="w-4 h-4 accent-blue-600" />
+            <i class="fa-solid fa-box text-blue-600"></i>
+            <span class="text-sm font-medium text-blue-700">Shipping</span>
+          </label>
+          <label class="flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-white hover:bg-neutral-50 transition-colors" id="label-pickup">
+            <input type="radio" name="deliveryMethod" value="pickup" onchange="toggleDeliveryMethod('pickup')" class="w-4 h-4 accent-blue-600" />
+            <i class="fa-solid fa-store text-neutral-700"></i>
+            <span class="text-sm font-medium text-neutral-800">Pickup</span>
+          </label>
+        </div>
+
+        <!-- Shipping Address Section -->
+        <div id="shipping-address-section" class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-neutral-900">Shipping address</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="relative">
+                <input type="text" id="co-ship-first" required placeholder="First name" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+                <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+              </div>
+              <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+            </div>
+            <div>
+              <div class="relative">
+                <input type="text" id="co-ship-last" required placeholder="Last name" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+                <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+              </div>
+              <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="relative">
+              <input type="email" id="co-ship-email" required placeholder="Email address" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+              <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+            </div>
+            <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+          </div>
+
+          <div>
+            <div class="relative">
+              <input type="tel" id="co-ship-phone" required placeholder="Phone" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+              <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+            </div>
+            <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+          </div>
+
+          <div>
+            <div class="relative">
+              <input type="text" id="co-ship-addr1" required placeholder="Address line 1" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+              <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+            </div>
+            <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+          </div>
+
+          <div>
+            <input type="text" id="co-ship-addr2" placeholder="Address line 2" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] text-neutral-500 mb-1">Country/Region</label>
+              <select id="co-country" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 bg-white focus:outline-none focus:border-blue-600">
+                <option value="Malaysia" selected>Malaysia</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Indonesia">Indonesia</option>
+                <option value="Brunei">Brunei</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-neutral-500 mb-1">State / Province</label>
+              <select id="co-state" onchange="updateCheckoutSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 bg-white focus:outline-none focus:border-blue-600">
+                <option value="" selected disabled>Select state...</option>
+                <option value="Perak">Perak</option>
+                <option value="Selangor">Selangor</option>
+                <option value="Kuala Lumpur">Kuala Lumpur</option>
+                <option value="Johor">Johor</option>
+                <option value="Penang">Penang</option>
+                <option value="Kedah">Kedah</option>
+                <option value="Kelantan">Kelantan</option>
+                <option value="Terengganu">Terengganu</option>
+                <option value="Pahang">Pahang</option>
+                <option value="Negeri Sembilan">Negeri Sembilan</option>
+                <option value="Melaka">Melaka</option>
+                <option value="Perlis">Perlis</option>
+                <option value="Sabah">Sabah</option>
+                <option value="Sarawak">Sarawak</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="relative">
+                <input type="text" id="co-city" required placeholder="City" class="co-req w-full px-3.5 py-2.5 pr-9 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+                <i class="fa-solid fa-circle-exclamation text-red-600 absolute right-3 top-1/2 -translate-y-1/2 hidden err-icon"></i>
+              </div>
+              <p class="text-[11px] text-red-600 mt-1 hidden err-msg">This field is required.</p>
+            </div>
+            <div>
+              <input type="text" id="co-village" placeholder="Area / Village" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="sm:w-1/2 sm:pr-1.5">
+            <label class="block text-[10px] text-neutral-500 mb-1">Postcode</label>
+            <input type="text" id="co-postcode" placeholder="e.g. 35900" class="w-full px-3.5 py-2.5 rounded-xl border border-efs-border text-sm text-neutral-900 focus:outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="bg-efs-surface border border-efs-border rounded-2xl p-4 space-y-2 text-sm">
+          <div class="flex justify-between text-neutral-600">
+            <span>Subtotal</span>
+            <span id="checkout-summary-subtotal" class="font-medium text-neutral-900">RM0.00</span>
+          </div>
+          <div class="flex justify-between text-neutral-600">
+            <span>Shipping Rate</span>
+            <span id="checkout-summary-shipping" class="font-medium text-neutral-500 text-xs">Enter address to calculate</span>
+          </div>
+          <div class="flex justify-between text-neutral-900 pt-2 border-t border-efs-border">
+            <span class="font-semibold">Order Total</span>
+            <span id="checkout-summary-total" class="font-display font-bold text-lg text-neutral-900">RM0.00</span>
+          </div>
+        </div>
+
+        <!-- QR Payment & Receipt Upload -->
+        <div class="border border-efs-border rounded-2xl p-5 space-y-4 bg-white">
+          <div class="text-center space-y-1">
+            <h3 class="font-display font-bold text-lg uppercase text-neutral-900">QR Payment</h3>
+            <p class="text-xs text-neutral-600">Scan the QR code below to pay, then upload your payment receipt.</p>
+          </div>
+          <div class="flex justify-center">
+            <div class="p-3 rounded-2xl bg-efs-surface border border-efs-border inline-block">
+              <img src="https://raw.githubusercontent.com/freerunningcrony/my/main/27.png"
+                   alt="QR Payment Free Running Crony"
+                   onerror="this.onerror=null; this.src='https://placehold.co/260x260/F4F4F5/111111?text=QR+Payment';"
+                   class="w-72 h-72 sm:w-80 sm:h-80 object-contain rounded-xl" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="co-receipt" class="block text-xs font-bold uppercase tracking-wider text-neutral-900">Submit Receipt (Proof of Payment)</label>
+            <input type="file" id="co-receipt" accept="image/*,.pdf" onchange="handleReceiptChange(this)"
+                   class="w-full text-xs text-neutral-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-neutral-900 file:text-white hover:file:bg-neutral-700 cursor-pointer border border-efs-border rounded-xl p-1.5" />
+            <p id="co-receipt-name" class="text-[11px] text-emerald-600 font-medium hidden"></p>
+            <p id="co-receipt-err" class="text-[11px] text-red-600 hidden">Please upload your payment receipt.</p>
+          </div>
+        </div>
+
+        <button type="submit" id="co-submit-btn" class="w-full py-3.5 rounded-xl bg-neutral-900 text-white font-display font-bold tracking-wider uppercase hover:bg-neutral-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          Complete Order
+        </button>
+      </form>
+
+      <!-- Order Success View -->
+      <div id="checkout-success" class="hidden p-8 sm:p-10 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-display font-bold text-3xl uppercase text-neutral-900">Order Confirmed!</h3>
+          <p class="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+            Thank you for supporting Free Running Crony. Join our official Telegram channel below for order updates, exclusive drops &amp; community news.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a href="https://t.me/frc_member" target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#229ED9] text-white font-display font-bold tracking-wider uppercase hover:bg-[#1b86b8] transition-colors shadow-lg shadow-[#229ED9]/20">
+            <i class="fa-brands fa-telegram text-lg"></i>
+            Join Telegram Channel
+          </a>
+          <button type="button" onclick="closeCheckoutModal()"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-efs-surface border border-efs-border text-neutral-900 font-display font-bold tracking-wider uppercase hover:border-neutral-900 transition-colors">
+            Back to Store
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Google Apps Script Web App URL
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxz4irGzaKgorozZ2po5p2GvfwIurWH2YEvaFQ_n4er4JOGfWh1YURe_krKfrRdSBs2/exec';
+
+    // =========================================================================
+    // FREE RUNNING CRONY PRODUCT DATA
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'frc-ss',
+        name: 'FRC JUST RUN (SS)',
+        category: 'JUST RUN',
+        price: 39,
+        badge: 'Promo',
+        badgeColor: 'bg-red-600 text-white',
+        fabric: 'Ultron 115gsm (Premium Dry-Fit)',
+        fit: 'Relaxed Streetwear Fit',
+        desc: 'Short sleeve running jersey crafted from lightweight, cool, and quick-drying Ultron 115gsm fabric. Built for daily training and casual wear.',
+        image: 'https://raw.githubusercontent.com/freerunningcrony/my/main/41.png',
+        backImage: 'https://raw.githubusercontent.com/freerunningcrony/my/main/42.png',
+        detailImage: 'https://raw.githubusercontent.com/freerunningcrony/my/main/23.png',
+        svgConfig: { body: '#121212', accent: '#D4FF00', stripe: '#222222', number: '26', pattern: 'pinstripe' }
+      },
+      {
+        id: 'frc-ls',
+        name: 'FRC JUST RUN (LS)',
+        category: 'JUST RUN',
+        price: 39,
+        badge: 'Promo',
+        badgeColor: 'bg-red-600 text-white',
+        fabric: 'Ultron 115gsm (Premium Dry-Fit)',
+        fit: 'Relaxed Streetwear Fit',
+        desc: 'Long sleeve running jersey crafted from lightweight, cool, and quick-drying Ultron 115gsm fabric. Built for daily training and casual wear.',
+        image: 'https://raw.githubusercontent.com/freerunningcrony/my/main/43.png',
+        backImage: 'https://raw.githubusercontent.com/freerunningcrony/my/main/44.png',
+        detailImage: 'https://raw.githubusercontent.com/freerunningcrony/my/main/24.png',
+        svgConfig: { body: '#121212', accent: '#D4FF00', stripe: '#222222', number: '26', pattern: 'pinstripe' }
+      }
+    ];
+
+    const CATEGORIES = ['All', 'JUST RUN', 'Coming Soon', 'Limited Edition'];
+    const ALL_SIZES = ['2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
+
+    // State
+    let activeCategory = 'All';
+    let cart = [];
+    let selectedQuickSize = 'L';
+    let selectedQty = 1;
+
+    // =========================================================================
+    // CUSTOM SVG JERSEY GENERATOR
+    // =========================================================================
+    function generateJerseySVG(cfg, idPrefix = 'j') {
+      const pid = `${idPrefix}-${Math.random().toString(36).slice(2, 7)}`;
+      let patternMarkup = '';
+
+      if (cfg.pattern === 'pinstripe') {
+        patternMarkup = `
+          <rect x="65" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+          <rect x="85" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+          <rect x="105" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+          <rect x="125" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+          <rect x="145" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+          <rect x="165" y="45" width="4" height="175" fill="${cfg.stripe}" opacity="0.8"/>
+        `;
+      } else if (cfg.pattern === 'stripes') {
+        patternMarkup = `
+          <rect x="62" y="45" width="18" height="175" fill="${cfg.stripe}" opacity="0.7"/>
+          <rect x="98" y="45" width="18" height="175" fill="${cfg.stripe}" opacity="0.7"/>
+          <rect x="134" y="45" width="18" height="175" fill="${cfg.stripe}" opacity="0.7"/>
+          <rect x="170" y="45" width="18" height="175" fill="${cfg.stripe}" opacity="0.7"/>
+        `;
+      } else if (cfg.pattern === 'diagonal') {
+        patternMarkup = `
+          <polygon points="35,140 190,40 215,60 55,175" fill="${cfg.stripe}" opacity="0.85"/>
+          <polygon points="45,195 205,95 220,115 60,220" fill="${cfg.stripe}" opacity="0.6"/>
+        `;
+      } else if (cfg.pattern === 'chevron') {
+        patternMarkup = `
+          <polygon points="45,95 120,130 195,95 195,112 120,147 45,112" fill="${cfg.stripe}" opacity="0.9"/>
+          <polygon points="45,128 120,163 195,128 195,145 120,180 45,145" fill="${cfg.stripe}" opacity="0.6"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 240 250" class="w-full h-full jersey-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clip-${pid}">
+              <path d="M88,28 L152,28 L215,65 L200,118 L178,108 L178,225 L62,225 L62,108 L40,118 L25,65 Z"/>
+            </clipPath>
+            <linearGradient id="shade-${pid}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.28)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0.06)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.32)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Main Body -->
+          <path d="M88,28 L152,28 L215,65 L200,118 L178,108 L178,225 L62,225 L62,108 L40,118 L25,65 Z"
+                fill="${cfg.body}" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+          <!-- Clipped Pattern -->
+          <g clip-path="url(#clip-${pid})">
+            ${patternMarkup}
+            <!-- Sponsor Chest Band -->
+          <!-- Chest Crest (FRC Shield) -->
+          <g transform="translate(142, 66)">
+            <polygon points="0,0 18,0 18,13 9,20 0,13" fill="${cfg.accent}"/>
+            <text x="9" y="12" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="7" fill="${cfg.body === '#F4F4F0' ? '#FFFFFF' : '#0A0A0A'}">FRC</text>
+          </g>
+
+          <!-- Collar V-Neck -->
+          <path d="M88,28 L120,56 L152,28 L142,28 L120,46 L98,28 Z" fill="${cfg.accent}"/>
+          <path d="M98,28 L120,46 L142,28 Z" fill="#0A0A0A" opacity="0.7"/>
+
+          <!-- Sleeve Cuffs -->
+          <path d="M25,65 L40,118 L48,114 L34,69 Z" fill="${cfg.accent}"/>
+          <path d="M215,65 L200,118 L192,114 L206,69 Z" fill="${cfg.accent}"/>
+
+          <!-- Chest Crest (EFS Shield) -->
+          <g transform="translate(142, 66)">
+            <polygon points="0,0 18,0 18,13 9,20 0,13" fill="${cfg.accent}"/>
+            <text x="9" y="12" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="7" fill="${cfg.body === '#F4F4F0' ? '#FFFFFF' : '#0A0A0A'}">EFS</text>
+          </g>
+
+          <!-- Subtle Kit Number on Lower Hem -->
+          <text x="82" y="205" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="18" fill="${cfg.accent}" opacity="0.9">${cfg.number}</text>
+
+          <!-- Bottom Hem Accent -->
+          <rect x="62" y="220" width="116" height="5" fill="${cfg.accent}" opacity="0.9"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderFilters() {
+      const container = document.getElementById('filter-container');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border ${
+            isActive
+              ? 'bg-neutral-900 text-white border-neutral-900'
+              : 'bg-white text-neutral-600 border-efs-border hover:border-neutral-900 hover:text-neutral-900'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-efs-surface border border-efs-border rounded-3xl">
+            <i class="fa-solid fa-clock text-3xl text-neutral-400 mb-3"></i>
+            <h3 class="font-display font-bold text-2xl uppercase text-neutral-900">${activeCategory}</h3>
+            <p class="text-sm text-neutral-600 mt-1">New drops coming soon. Stay tuned!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="jersey-card group bg-white border border-efs-border rounded-3xl overflow-hidden flex flex-col hover:border-neutral-400 hover:shadow-lg transition-all">
+          <!-- Image Area -->
+          <div onclick="openProductModal('${p.id}')" class="relative aspect-square bg-gradient-to-b from-neutral-100 to-neutral-200/70 p-6 flex items-center justify-center cursor-pointer overflow-hidden">
+            <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${p.badgeColor}">
+              ${p.badge}
+            </span>
+            <div class="w-full h-full flex items-center justify-center">
+              ${p.image
+                ? `<img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='https://placehold.co/400x400/F4F4F5/111111?text=${encodeURIComponent(p.name)}';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />`
+                : generateJerseySVG(p.svgConfig, p.id)
+              }
+            </div>
+            <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-opacity flex justify-center">
+              <span class="px-4 py-2 rounded-full bg-white/95 backdrop-blur border border-neutral-200 text-neutral-900 text-xs font-semibold tracking-wider uppercase shadow-sm">
+                View Details <i class="fa-solid fa-expand ml-1"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Details Area -->
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] uppercase tracking-widest text-efs-muted">${p.category}</span>
+                  <h3 onclick="openProductModal('${p.id}')" class="font-display font-bold text-xl uppercase mt-0.5 cursor-pointer text-neutral-900 hover:text-neutral-600 transition-colors">${p.name}</h3>
+                </div>
+                <span class="font-display font-bold text-xl text-neutral-900">RM${p.price}</span>
+              </div>
+
+              <!-- Quick Size Pills -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-4">
+                ${ALL_SIZES.map(s => `
+                  <button onclick="quickAddToCart('${p.id}', '${s}')" class="px-2 py-1 rounded-lg bg-efs-surface border border-efs-border text-[11px] font-semibold text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 transition-colors" title="Add size ${s}">
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button onclick="openProductModal('${p.id}')" class="py-2.5 rounded-xl bg-white border border-efs-border text-neutral-900 text-xs font-bold uppercase tracking-wider hover:border-neutral-900 transition-colors">
+                Details
+              </button>
+              <button onclick="quickAddToCart('${p.id}', 'L')" class="py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-neutral-700 transition-colors">
+                + Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PRODUCT QUICK VIEW MODAL
+    // =========================================================================
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      selectedQuickSize = 'L';
+      selectedQty = 1;
+
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="bg-gradient-to-b from-neutral-100 to-neutral-200/70 p-8 sm:p-10 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-efs-border gap-4">
+          <div class="w-full max-w-[300px] aspect-square flex items-center justify-center">
+            ${p.image
+              ? `<img id="modal-main-img" src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='https://placehold.co/400x400/F4F4F5/111111?text=${encodeURIComponent(p.name)}';" class="w-full h-full object-contain transition-opacity duration-200" />`
+              : generateJerseySVG(p.svgConfig, 'modal-' + p.id)
+            }
+          </div>
+          ${p.image && p.backImage ? `
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onclick="switchModalImage('${p.image}', 'front')" id="btn-img-front" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors bg-neutral-900 text-white border-neutral-900">
+                Front
+              </button>
+              <button type="button" onclick="switchModalImage('${p.backImage}', 'back')" id="btn-img-back" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors bg-white text-neutral-700 border-efs-border hover:border-neutral-900">
+                Back
+              </button>
+              ${p.detailImage ? `
+                <button type="button" onclick="switchModalImage('${p.detailImage}', 'detail')" id="btn-img-detail" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors bg-white text-neutral-700 border-efs-border hover:border-neutral-900">
+                  Detail
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${p.badgeColor}">${p.badge}</span>
+              <span class="text-xs text-efs-muted uppercase tracking-widest">${p.category}</span>
+            </div>
+
+            <div>
+              <h2 class="font-display font-bold text-3xl uppercase text-neutral-900">${p.name}</h2>
+              <div class="font-display font-bold text-2xl text-neutral-900 mt-1">RM${p.price}.00</div>
+            </div>
+
+            <p class="text-sm text-neutral-600 leading-relaxed">${p.desc}</p>
+
+            <div class="bg-efs-surface border border-efs-border rounded-xl p-3.5 text-xs space-y-1.5">
+              <div class="flex justify-between"><span class="text-efs-muted">Material:</span><span class="text-neutral-900 font-medium">${p.fabric}</span></div>
+              <div class="flex justify-between"><span class="text-efs-muted">Fit:</span><span class="text-neutral-900 font-medium">${p.fit}</span></div>
+            </div>
+
+            <!-- Size Selector -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-neutral-900">Select Size</span>
+                <a href="#saiz" onclick="closeProductModal()" class="text-xs text-neutral-900 underline">Size Chart</a>
+              </div>
+              <div class="grid grid-cols-4 gap-2" id="modal-size-group">
+                ${ALL_SIZES.map(s => `
+                  <button type="button" onclick="selectModalSize('${s}')" data-size="${s}" class="modal-size-btn py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+                    s === selectedQuickSize ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white border-efs-border text-neutral-700 hover:border-neutral-900'
+                  }">
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-neutral-900">Quantity</span>
+              <div class="flex items-center border border-efs-border rounded-xl bg-efs-surface">
+                <button type="button" onclick="changeModalQty(-1)" class="w-9 h-9 flex items-center justify-center hover:text-neutral-900">-</button>
+                <span id="modal-qty" class="w-10 text-center text-sm font-bold">1</span>
+                <button type="button" onclick="changeModalQty(1)" class="w-9 h-9 flex items-center justify-center hover:text-neutral-900">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="addFromModal('${p.id}')" class="w-full py-4 rounded-xl bg-neutral-900 text-white font-display font-bold tracking-wider uppercase hover:bg-neutral-700 transition-colors">
+            Add to Cart — RM${p.price}
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function switchModalImage(src, view) {
+      const img = document.getElementById('modal-main-img');
+      if (img) img.src = src;
+      const activeClass = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors bg-neutral-900 text-white border-neutral-900';
+      const inactiveClass = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors bg-white text-neutral-700 border-efs-border hover:border-neutral-900';
+      ['front', 'back', 'detail'].forEach(v => {
+        const btn = document.getElementById(`btn-img-${v}`);
+        if (btn) btn.className = v === view ? activeClass : inactiveClass;
+      });
+    }
+
+    function selectModalSize(size) {
+      selectedQuickSize = size;
+      document.querySelectorAll('.modal-size-btn').forEach(btn => {
+        const isActive = btn.dataset.size === size;
+        btn.className = `modal-size-btn py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+          isActive ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white border-efs-border text-neutral-700 hover:border-neutral-900'
+        }`;
+      });
+    }
+
+    function changeModalQty(delta) {
+      selectedQty = Math.max(1, selectedQty + delta);
+      document.getElementById('modal-qty').textContent = selectedQty;
+    }
+
+    function addFromModal(productId) {
+      addToCart(productId, selectedQuickSize, selectedQty);
+      closeProductModal();
+      openCart();
+    }
+
+    // =========================================================================
+    // CART LOGIC
+    // =========================================================================
+    function quickAddToCart(productId, size) {
+      addToCart(productId, size, 1);
+      openCart();
+    }
+
+    function addToCart(productId, size, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, name: product.name, price: product.price, size, qty, svgConfig: product.svgConfig });
+      }
+      updateCartUI();
+      showToast(`${product.name} (${size}) added to cart.`);
+    }
+
+    function updateCartItemQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('drawer-count').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+
+      const container = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 text-neutral-500">
+            <i class="fa-solid fa-bag-shopping text-4xl mb-3 opacity-40"></i>
+            <p class="font-medium text-neutral-300">Your cart is empty</p>
+            <p class="text-xs mt-1">Pick your favorite jersey from the 2026 collection.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-4 bg-efs-surface border border-efs-border rounded-2xl p-3.5 items-center">
+            <div class="w-16 h-16 rounded-xl bg-white border border-efs-border p-1.5 shrink-0">
+              ${generateJerseySVG(item.svgConfig, 'cart-' + idx)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-display font-bold text-sm uppercase truncate text-neutral-900">${item.name}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-neutral-400 hover:text-red-500 text-xs" aria-label="Remove">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <div class="text-xs text-efs-muted mt-0.5">Size: <span class="text-neutral-900 font-semibold">${item.size}</span></div>
+              <div class="flex items-center justify-between mt-2.5">
+                <span class="font-display font-bold text-neutral-900 text-sm">RM${(item.price * item.qty).toFixed(2)}</span>
+                <div class="flex items-center border border-efs-border rounded-lg bg-white">
+                  <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 text-xs hover:bg-neutral-100 rounded-l-lg">-</button>
+                  <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 text-xs hover:bg-neutral-100 rounded-r-lg">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cart-subtotal').textContent = `RM${subtotal.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `RM${subtotal.toFixed(2)}`;
+    }
+
+    function openCart() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      updateCheckoutSummary();
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('checkout-success').classList.add('hidden');
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function updateCheckoutSummary() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
+      const method = methodEl ? methodEl.value : 'shipping';
+      const state = document.getElementById('co-state') ? document.getElementById('co-state').value : '';
+
+      const subtotalEl = document.getElementById('checkout-summary-subtotal');
+      const shippingEl = document.getElementById('checkout-summary-shipping');
+      const totalEl = document.getElementById('checkout-summary-total');
+
+      if (subtotalEl) subtotalEl.textContent = `RM${subtotal.toFixed(2)}`;
+
+      if (method === 'pickup') {
+        if (shippingEl) shippingEl.textContent = 'FREE (Pickup)';
+        if (totalEl) totalEl.textContent = `RM${subtotal.toFixed(2)}`;
+        return;
+      }
+
+      if (totalQty >= 5) {
+        if (shippingEl) shippingEl.textContent = 'FREE (5pcs & above)';
+        if (totalEl) totalEl.textContent = `RM${subtotal.toFixed(2)}`;
+        return;
+      }
+
+      if (!state) {
+        if (shippingEl) shippingEl.textContent = 'Select state to calculate';
+        if (totalEl) totalEl.textContent = `RM${subtotal.toFixed(2)}`;
+        return;
+      }
+
+      const isEastMalaysia = state === 'Sabah' || state === 'Sarawak';
+      const shipping = isEastMalaysia ? 11.90 : 6.90;
+      const regionLabel = isEastMalaysia ? 'Sabah/Sarawak' : 'Peninsular';
+
+      if (shippingEl) shippingEl.textContent = `RM${shipping.toFixed(2)} (${regionLabel})`;
+      if (totalEl) totalEl.textContent = `RM${(subtotal + shipping).toFixed(2)}`;
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function backToCartFromCheckout() {
+      closeCheckoutModal();
+      openCart();
+    }
+
+    function toggleDeliveryMethod(method) {
+      const section = document.getElementById('shipping-address-section');
+      const labelShip = document.getElementById('label-shipping');
+      const labelPick = document.getElementById('label-pickup');
+      if (method === 'pickup') {
+        section.classList.add('hidden');
+        labelShip.className = 'flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-white hover:bg-neutral-50 transition-colors';
+        labelPick.className = 'flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-blue-50/40 hover:bg-blue-50/70 transition-colors';
+      } else {
+        section.classList.remove('hidden');
+        labelShip.className = 'flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-blue-50/40 hover:bg-blue-50/70 transition-colors';
+        labelPick.className = 'flex items-center gap-3 px-4 py-3.5 cursor-pointer bg-white hover:bg-neutral-50 transition-colors';
+      }
+      updateCheckoutSummary();
+    }
+
+    function handleReceiptChange(input) {
+      const nameEl = document.getElementById('co-receipt-name');
+      const errEl = document.getElementById('co-receipt-err');
+      if (input.files && input.files[0]) {
+        nameEl.textContent = `Uploaded: ${input.files[0].name}`;
+        nameEl.classList.remove('hidden');
+        errEl.classList.add('hidden');
+      } else {
+        nameEl.classList.add('hidden');
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitCheckout(e) {
+      e.preventDefault();
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      let valid = true;
+
+      if (method === 'shipping') {
+        document.querySelectorAll('#shipping-address-section .co-req').forEach(input => {
+          const wrapper = input.closest('div').parentElement;
+          const icon = input.parentElement.querySelector('.err-icon');
+          const msg = wrapper.querySelector('.err-msg');
+          if (!input.value.trim()) {
+            valid = false;
+            input.classList.add('border-red-600');
+            input.classList.remove('border-efs-border');
+            if (icon) icon.classList.remove('hidden');
+            if (msg) msg.classList.remove('hidden');
+          } else {
+            input.classList.remove('border-red-600');
+            input.classList.add('border-efs-border');
+            if (icon) icon.classList.add('hidden');
+            if (msg) msg.classList.add('hidden');
+          }
+        });
+      }
+
+      const receiptInput = document.getElementById('co-receipt');
+      const receiptErr = document.getElementById('co-receipt-err');
+      if (!receiptInput || !receiptInput.files || receiptInput.files.length === 0) {
+        valid = false;
+        if (receiptErr) receiptErr.classList.remove('hidden');
+      } else if (receiptErr) {
+        receiptErr.classList.add('hidden');
+      }
+
+      if (!valid) {
+        showToast('Please fill in all required fields and upload your receipt.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('co-submit-btn');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Complete Order';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting order...';
+      }
+
+      try {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const state = document.getElementById('co-state') ? document.getElementById('co-state').value : '';
+        const isEastMalaysia = state === 'Sabah' || state === 'Sarawak';
+        const shipping = (method === 'pickup' || totalQty >= 5) ? 0 : (state ? (isEastMalaysia ? 11.90 : 6.90) : 0);
+        const total = subtotal + shipping;
+        const file = receiptInput.files[0];
+        const receiptBase64 = await fileToBase64(file);
+
+        const payload = {
+          contactFirst: document.getElementById('co-contact-first').value.trim(),
+          contactLast: document.getElementById('co-contact-last').value.trim(),
+          contactEmail: document.getElementById('co-contact-email').value.trim(),
+          contactPhone: document.getElementById('co-contact-phone').value.trim(),
+          deliveryMethod: method,
+          shipFirst: document.getElementById('co-ship-first').value.trim(),
+          shipLast: document.getElementById('co-ship-last').value.trim(),
+          shipEmail: document.getElementById('co-ship-email').value.trim(),
+          shipPhone: document.getElementById('co-ship-phone').value.trim(),
+          addr1: document.getElementById('co-ship-addr1').value.trim(),
+          addr2: document.getElementById('co-ship-addr2').value.trim(),
+          country: document.getElementById('co-country').value,
+          state: state,
+          city: document.getElementById('co-city').value.trim(),
+          village: document.getElementById('co-village').value.trim(),
+          postcode: document.getElementById('co-postcode').value.trim(),
+          orderItems: cart.map(item => `${item.name} (${item.size}) x${item.qty}`).join(', '),
+          totalQty: totalQty,
+          subtotal: subtotal.toFixed(2),
+          shipping: shipping.toFixed(2),
+          total: total.toFixed(2),
+          receiptFileName: file.name,
+          receiptMimeType: file.type || 'image/jpeg',
+          receiptBase64: receiptBase64
+        };
+
+        await fetch(GOOGLE_SHEET_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        showToast('Order placed successfully! Thank you for supporting Free Running Crony.');
+        cart = [];
+        updateCartUI();
+        document.getElementById('checkout-form').reset();
+        document.getElementById('co-receipt-name').classList.add('hidden');
+        toggleDeliveryMethod('shipping');
+        document.getElementById('checkout-form').classList.add('hidden');
+        document.getElementById('checkout-success').classList.remove('hidden');
+      } catch (err) {
+        console.error('Order submit error:', err);
+        showToast('Failed to submit order. Please try again.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.toggle('hidden');
+      icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value.trim()) {
+        showToast('Thank you! Your email has been registered for 2026 Drop Alerts.');
+        input.value = '';
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Close modal on ESC
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCart();
+        closeCheckoutModal();
+      }
+    });
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      const heroItems = [
+        { img: 'https://raw.githubusercontent.com/freerunningcrony/my/main/41.png', label: 'SS - FRONT' },
+        { img: 'https://raw.githubusercontent.com/freerunningcrony/my/main/42.png', label: 'SS - BACK' },
+        { img: 'https://raw.githubusercontent.com/freerunningcrony/my/main/43.png', label: 'LS - FRONT' },
+        { img: 'https://raw.githubusercontent.com/freerunningcrony/my/main/44.png', label: 'LS - BACK' }
+      ];
+      document.getElementById('hero-jersey-container').innerHTML = heroItems.map(item => `
+        <a href="#koleksi" class="group flex flex-col items-center p-1 rounded-2xl bg-white/80 hover:bg-white border border-efs-border/80 hover:border-neutral-900 transition-all shadow-sm hover:shadow-md">
+          <div class="w-full aspect-[2/3] flex items-center justify-center overflow-hidden rounded-xl">
+            <img src="${item.img}"
+                 alt="${item.label}"
+                 onerror="this.onerror=null; this.src='https://placehold.co/400x600/F4F4F5/111111?text=${encodeURIComponent(item.label)}';"
+                 class="w-full h-full object-contain scale-125 group-hover:scale-135 transition-transform duration-300" />
+          </div>
+          <span class="text-[11px] sm:text-xs font-display font-bold uppercase text-neutral-900 mt-1.5 mb-0.5 tracking-wide text-center">${item.label}</span>
+        </a>
+      `).join('');
+      renderFilters();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
